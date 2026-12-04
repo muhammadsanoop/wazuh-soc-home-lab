@@ -117,3 +117,19 @@ Four matching failed-login events were observed within approximately 58 millisec
 This home lab provided practical experience in monitoring Windows security events, investigating authentication failures, and analysing security alerts using Wazuh.
 
 **Environment:** Isolated virtual lab for educational and defensive security testing.
+
+## Investigation Report
+
+The detailed SMB authentication investigation, including event analysis and findings, is available here:
+
+[View SMB Authentication Investigation Report](./SMB-Authentication-Investigation/Investigation-Report.md)
+
+### Evidence
+
+The investigation screenshots are organised into the following folders:
+
+- [SMB Connectivity](./SMB-Authentication-Investigation/01-SMB-Connectivity/)
+- [Authentication Testing](./SMB-Authentication-Investigation/02-Authentication-Testing/)
+- [Windows Security Events](./SMB-Authentication-Investigation/03-Windows-Security-Events/)
+- [Wazuh Investigation](./SMB-Authentication-Investigation/04-Wazuh-Investigation/)
+
