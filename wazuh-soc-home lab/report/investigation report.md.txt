@@ -1,0 +1,91 @@
+# SMB Authentication Failure Investigation
+
+## 1. Project Overview
+
+**Project:** SOC Home Lab – SMB Authentication Investigation  
+**SIEM:** Wazuh 4.14.10  
+**Target:** Windows 11  
+**Source:** Ubuntu Linux  
+**Testing Tool:** Hydra  
+**Date:** December 2, 2026
+
+## 2. Objective
+
+To perform controlled SMB password-guessing tests against a Windows endpoint and investigate the resulting failed authentication events using Wazuh.
+
+## 3. Lab Architecture
+
+| Component | Configuration |
+|---|---|
+| SIEM Server | Ubuntu |
+| Target Endpoint | Windows 11 |
+| Source IP | 192.168.50.30 |
+| Target IP | 192.168.50.10 |
+| Target Account | muhammad |
+| Protocol | SMB |
+
+## 4. Testing Performed
+
+- Verified SMB connectivity between Ubuntu and Windows.
+- Accessed the configured Windows SMB share using smbclient.
+- Created a test password list.
+- Performed controlled SMB authentication testing using Hydra.
+- Hydra reported five login attempts and zero valid passwords in the completed run.
+
+## 5. Wazuh Investigation
+
+Windows Security Event ID 4625 was identified in Wazuh.
+
+### Event details
+
+| Field | Value |
+|---|---|
+| Event ID | 4625 |
+| Target Username | muhammad |
+| Source IP | 192.168.50.30 |
+| Workstation | UBUNTU |
+| Logon Type | 3 – Network |
+| Authentication Package | NTLM |
+| Status | 0xc000006d |
+| SubStatus | 0xc000006a |
+| Failure Reason | Incorrect password |
+
+### Timestamp analysis
+
+Four matching events were observed during the 12:25–12:26 interval.
+
+- 12:25:54.030
+- 12:25:54.052
+- 12:25:54.070
+- 12:25:54.088
+
+The events occurred within approximately 58 milliseconds, indicating a rapid sequence of authentication failures.
+
+## 6. Investigation Findings
+
+1. The source of the failed authentication events was Ubuntu.
+2. The targeted account was muhammad.
+3. Windows recorded the attempts as network logons (Logon Type 3).
+4. NTLM was used for authentication.
+5. The substatus code indicated an incorrect password.
+6. The rapid timestamps were consistent with automated authentication attempts.
+
+## 7. Conclusion
+
+The controlled SMB authentication test generated failed login events on the Windows endpoint.
+
+Wazuh successfully collected and displayed the relevant Windows Security events, enabling investigation of the source IP, targeted account, authentication package, failure reason and timestamps.
+
+No successful login was reported by the completed Hydra run.
+
+## 8. Skills Demonstrated
+
+- Wazuh SIEM monitoring
+- Windows Event Log investigation
+- Event ID 4625 analysis
+- SMB authentication
+- NTLM authentication
+- Linux command-line tools
+- Hydra testing
+- Authentication failure analysis
+- Basic incident documentation
