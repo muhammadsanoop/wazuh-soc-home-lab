@@ -20,6 +20,41 @@ The objective was to understand how security events are generated, collected, mo
 | Network Protocol | SMB |
 | Log Source | Windows Security Event Logs |
 
+
+### Lab Architecture Diagram
+
+The following diagram illustrates the lab environment, Wazuh components, Windows endpoint integration, and SMB authentication testing workflow.
+
+```mermaid
+flowchart TB
+    A["Ubuntu Server<br/>192.168.50.30"]
+
+    subgraph W["Wazuh SIEM Components"]
+        B["Wazuh Manager"]
+        C["Wazuh Indexer"]
+        D["Wazuh Dashboard"]
+        E["Wazuh API"]
+    end
+
+    F["Hydra<br/>SMB Authentication Testing"]
+    G["Windows 11 Endpoint<br/>192.168.50.10"]
+    H["Wazuh Agent"]
+    I["Windows Security Logs<br/>Event ID 4625"]
+
+    A --> B
+    A --> C
+    A --> D
+    A --> E
+    F -->|"SMB authentication attempts"| G
+    G --> H
+    H -->|"Security events"| B
+    B --> C
+    C --> D
+    G --> I
+    I --> H
+```
+
+
 ## Project Activities
 
 ### 1. Wazuh Deployment
